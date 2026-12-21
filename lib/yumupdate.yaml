@@ -35,15 +35,18 @@
       state: latest
       update_cache: yes
       exclude: "{{ exclude | default(omit) }}"
+    ignore_errors: true
 
   - name: Remove unused dependency packages
     ansible.builtin.dnf:
       autoremove: true
+    ignore_errors: true
 
   - name: Restart iptables
     systemd:
       name: iptables.service
       state: restarted
+    ignore_errors: true
 
   - import_tasks: tasks/puppetrun.yaml
 #    vars:
